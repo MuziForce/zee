@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            color: #8a1c3a;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(138, 28, 58, 0.2);
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #d6336c;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .heart-container {
+            font-size: 4rem;
+            margin: 30px 0;
+            animation: heartbeat 1.2s infinite;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .yes-btn {
+            background-color: #ff4d8d;
+            color: white;
+        }
+        
+        .no-btn {
+            background-color: #f0f0f0;
+            color: #8a1c3a;
+            position: relative;
+        }
+        
+        .yes-btn:hover {
+            background-color: #ff2e7a;
+            transform: scale(1.1);
+        }
+        
+        .no-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .eyes-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        
+        .eye {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            border-radius: 50%;
+            border: 3px solid #333;
+            overflow: hidden;
+        }
+        
+        .eye::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .eye:nth-child(1) {
+            top: 20%;
+            left: 10%;
+        }
+        
+        .eye:nth-child(2) {
+            top: 20%;
+            right: 10%;
+        }
+        
+        .eye:nth-child(3) {
+            bottom: 20%;
+            left: 15%;
+        }
+        
+        .eye:nth-child(4) {
+            bottom: 20%;
+            right: 15%;
+        }
+        
+        .stare-text {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3.5rem;
+            color: #d6336c;
+            background-color: white;
+            padding: 20px 40px;
+            border-radius: 20px;
+            z-index: 1001;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: pulse 1s infinite;
+        }
+        
+        .no-counter {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: #ff4d8d;
+            font-weight: bold;
+        }
+        
+        .hearts-fall {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff4d8d;
+            font-size: 24px;
+            opacity: 0;
+            animation: fall linear forwards;
+        }
+        
+        .valentine-message {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background-color: #fff0f5;
+            border-radius: 20px;
+            border: 3px dashed #ff4d8d;
+        }
+        
+        .valentine-message h2 {
+            color: #d6336c;
+            margin-bottom: 15px;
+        }
+        
+        .valentine-message p {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .final-hearts {
+            font-size: 2.5rem;
+            color: #ff4d8d;
+            margin-top: 10px;
+            animation: heartbeat 1s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .message { font-size: 1.2rem; }
+            .btn { padding: 15px 30px; font-size: 1.5rem; }
+            .buttons-container { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Will You Be My Valentine? 💝</h1>
+        
+        <div class="heart-container">
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <div class="message">
+            <p>There's something special about you that I just can't ignore...</p>
+            <p>This Valentine's Day, I'd be the luckiest person if you'd say YES! ❤️</p>
+        </div>
+        
+        <div class="buttons-container">
+            <button class="btn yes-btn" id="yesBtn">YES! Absolutely! 💖</button>
+            <button class="btn no-btn" id="noBtn">Umm... No thanks</button>
+        </div>
+        
+        <div class="no-counter" id="noCounter">
+            No attempts: <span id="noCount">0</span>
+        </div>
+    </div>
+    
+    <div class="valentine-message" id="valentineMessage">
+        <h2>YAY! You made me the happiest! 🎉</h2>
+        <p>I promise to make this Valentine's Day extra special for you!</p>
+        <p>You're amazing and I'm so grateful you said YES! 💕</p>
+        <div class="final-hearts">💖💝💘❤️💗</div>
+    </div>
+    
+    <div class="eyes-container" id="eyesContainer">
+        <div class="eye"></div>
+        <div class="eye"></div>
+        <div class="eye"></div>
+        <div class="eye"></div>
+    </div>
+    
+    <div class="stare-text" id="stareText">
+        SAY YES! 👀
+    </div>
+    
+    <div class="hearts-fall" id="heartsFall"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const eyesContainer = document.getElementById('eyesContainer');
+            const stareText = document.getElementById('stareText');
+            const heartsFall = document.getElementById('heartsFall');
+            const noCounter = document.getElementById('noCount');
+            const valentineMessage = document.getElementById('valentineMessage');
+            const container = document.querySelector('.container');
+            
+            let noCount = 0;
+            let noBtnSize = 1;
+            let isStaring = false;
+            
+            // Create falling hearts
+            function createHearts() {
+                const heartCount = 50;
+                
+                for (let i = 0; i < heartCount; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                    heart.style.animationDuration = `${Math.random() * 3 + 5}s`;
+                    heart.style.animationDelay = `${Math.random() * 2}s`;
+                    
+                    heartsFall.appendChild(heart);
+                }
+            }
+            
+            createHearts();
+            
+            // When Yes button is clicked
+            yesBtn.addEventListener('click', function() {
+                // Hide the buttons and show success message
+                document.querySelector('.buttons-container').style.display = 'none';
+                document.querySelector('.no-counter').style.display = 'none';
+                valentineMessage.style.display = 'block';
+                
+                // Create more hearts
+                for (let i = 0; i < 100; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '💖';
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.fontSize = `${Math.random() * 25 + 20}px`;
+                    heart.style.animationDuration = `${Math.random() * 2 + 3}s`;
+                    heart.style.animationDelay = `${Math.random()}s`;
+                    
+                    heartsFall.appendChild(heart);
+                }
+                
+                // Change title
+                document.querySelector('h1').textContent = "You're My Valentine! 💘";
+                document.querySelector('.message').innerHTML = 
+                    "<p>This is the best decision you've made today! 😉</p>" +
+                    "<p>Get ready for an amazing Valentine's Day! 🥰</p>";
+                
+                // Add celebration effect
+                container.style.background = "linear-gradient(135deg, #ffd6e0, #ffafbd)";
+                container.style.transform = "scale(1.05)";
+                container.style.transition = "all 0.5s ease";
+            });
+            
+            // When No button is clicked
+            noBtn.addEventListener('click', function() {
+                noCount++;
+                noCounter.textContent = noCount;
+                
+                // Make the NO button smaller
+                noBtnSize -= 0.1;
+                noBtn.style.transform = `scale(${Math.max(0.5, noBtnSize)})`;
+                
+                // Make the YES button bigger
+                const currentYesSize = parseFloat(window.getComputedStyle(yesBtn).transform.split(',')[3]) || 1;
+                yesBtn.style.transform = `scale(${currentYesSize + 0.1})`;
+                
+                // Move the NO button to a random position
+                const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+                const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+                
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+                
+                // Every 3rd "No", trigger the staring eyes
+                if (noCount % 3 === 0) {
+                    triggerStare();
+                }
+                
+                // Change message text based on number of no attempts
+                const messages = [
+                    "Are you sure? Think about it...",
+                    "Maybe you clicked by mistake? Try again!",
+                    "I'm not giving up that easily!",
+                    "You're being difficult... but I like challenges!",
+                    "My heart is breaking a little... 😢",
+                    "Just say yes already!",
+                    "I'll keep asking until you say YES!",
+                    "The eyes are watching... say YES!"
+                ];
+                
+                const messageIndex = Math.min(noCount - 1, messages.length - 1);
+                document.querySelector('.message p:last-child').textContent = messages[messageIndex];
+                
+                // After 10 attempts, force the yes button
+                if (noCount >= 10) {
+                    noBtn.style.display = 'none';
+                    document.querySelector('.message p:last-child').textContent = "Okay, you've made your point! Now say YES!";
+                    triggerStare();
+                }
+            });
+            
+            // Function to trigger the staring eyes effect
+            function triggerStare() {
+                if (isStaring) return;
+                
+                isStaring = true;
+                eyesContainer.style.display = 'block';
+                stareText.style.display = 'block';
+                
+                // Move eyes to follow cursor
+                document.addEventListener('mousemove', moveEyes);
+                
+                // Make the eyes blink occasionally
+                const eyes = document.querySelectorAll('.eye');
+                setInterval(() => {
+                    eyes.forEach(eye => {
+                        eye.style.height = '5px';
+                        setTimeout(() => {
+                            eye.style.height = '100px';
+                        }, 200);
+                    });
+                }, 3000);
+                
+                // After 5 seconds, stop staring
+                setTimeout(() => {
+                    eyesContainer.style.display = 'none';
+                    stareText.style.display = 'none';
+                    document.removeEventListener('mousemove', moveEyes);
+                    isStaring = false;
+                }, 5000);
+            }
+            
+            // Function to make eyes follow cursor
+            function moveEyes(e) {
+                const eyes = document.querySelectorAll('.eye');
+                
+                eyes.forEach(eye => {
+                    const eyeRect = eye.getBoundingClientRect();
+                    const eyeCenterX = eyeRect.left + eyeRect.width / 2;
+                    const eyeCenterY = eyeRect.top + eyeRect.height / 2;
+                    
+                    const angle = Math.atan2(e.clientY - eyeCenterY, e.clientX - eyeCenterX);
+                    const distance = Math.min(15, 
+                        Math.sqrt(
+                            Math.pow(e.clientX - eyeCenterX, 2) + 
+                            Math.pow(e.clientY - eyeCenterY, 2)
+                        ) / 20
+                    );
+                    
+                    const pupil = eye.querySelector('.pupil') || (() => {
+                        const pupil = document.createElement('div');
+                        pupil.classList.add('pupil');
+                        eye.appendChild(pupil);
+                        return pupil;
+                    })();
+                    
+                    pupil.style.position = 'absolute';
+                    pupil.style.width = '30px';
+                    pupil.style.height = '30px';
+                    pupil.style.backgroundColor = '#333';
+                    pupil.style.borderRadius = '50%';
+                    pupil.style.left = `calc(50% + ${Math.cos(angle) * distance}px)`;
+                    pupil.style.top = `calc(50% + ${Math.sin(angle) * distance}px)`;
+                    pupil.style.transform = 'translate(-50%, -50%)';
+                });
+            }
+            
+            // Make NO button harder to click as attempts increase
+            noBtn.addEventListener('mouseover', function() {
+                if (noCount > 3) {
+                    const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+                    const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+                    
+                    const randomX = Math.floor(Math.random() * maxX);
+                    const randomY = Math.floor(Math.random() * maxY);
+                    
+                    noBtn.style.transition = 'left 0.3s, top 0.3s';
+                    noBtn.style.left = `${randomX}px`;
+                    noBtn.style.top = `${randomY}px`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
